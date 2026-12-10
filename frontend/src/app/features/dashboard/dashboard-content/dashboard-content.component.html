@@ -1,4 +1,4 @@
-<div class="w-full flex-1 flex flex-col p-6 overflow-y-auto">
+<div class="w-full flex-1 flex flex-col p-2 overflow-y-auto">
     @switch (activeSection()) {
         
         <!-- 1. Tableau de bord -->
@@ -51,7 +51,7 @@
         <!-- 4. Collaborateurs (route /collaborators) -->
         @case ('Accounts / Collaborators') {
             <div class="w-full min-w-0 flex-1 flex flex-col">
-                <app-collaborators-list />
+                <app-table-collab />
             </div>
         }
 

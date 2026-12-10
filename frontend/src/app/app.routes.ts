@@ -102,8 +102,8 @@ export const routes: Routes = [
     path: 'collaborators',
     canActivate: [roleGuard(['admin', 'manager'])],
     loadComponent: () =>
-      import('./features/collaborators/collaborators-list/collaborators-list.component').then(
-        (m) => m.CollaboratorsListComponent
+      import('./features/collaborators/table-collab/table-collab.component').then(
+        (m) => m.TableCollabComponent
       ),
   },
 

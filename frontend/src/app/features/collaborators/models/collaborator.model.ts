@@ -20,3 +20,4 @@ export interface Collaborator {
   createdAt: string;
   updatedAt: string;
 }
+

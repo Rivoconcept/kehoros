@@ -4,7 +4,7 @@ import { CardModule } from 'primeng/card';
 import { TemplateListComponent } from '../../forms/templates/template-list.component';
 import { UsersListComponent } from '../../users/users-list/users-list.component';
 import { BuilderComponent } from '../../forms/builder/components/builder.component';
-import { CollaboratorsListComponent } from '../../collaborators/collaborators-list/collaborators-list.component';
+import { TableCollabComponent } from '../../collaborators/table-collab/table-collab.component';
 
 export interface StatCardItem {
   icon: string;
@@ -31,8 +31,8 @@ export const INITIAL_STATS: StatCardItem[] = [
     TemplateListComponent,
     UsersListComponent,
     BuilderComponent,
-    CollaboratorsListComponent,
-],
+    TableCollabComponent,
+  ],
 })
 export class DashboardContentComponent {
   activeSection = input.required<string>();
