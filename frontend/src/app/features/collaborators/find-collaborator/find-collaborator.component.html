@@ -1,0 +1,24 @@
+<form class="lookup-form" [formGroup]="form" (ngSubmit)="find()" novalidate>
+    <p>Saisissez le matricule du collaborateur à rechercher.</p>
+
+    <div class="form-field">
+        <label for="lookup-matricule">Matricule</label>
+        <input id="lookup-matricule" pInputText formControlName="matricule" autocomplete="off" />
+        @if (form.controls.matricule.invalid && form.controls.matricule.touched) {
+            <small class="field-error">Le matricule est obligatoire.</small>
+        }
+    </div>
+
+    @if (errorMessage) {
+        <div class="form-error" role="alert">{{ errorMessage }}</div>
+    }
+
+    <div class="form-actions">
+        <button pButton type="button" class="p-button-secondary" (click)="cancel()" [disabled]="loading">
+            Annuler
+        </button>
+        <button pButton type="submit" [disabled]="loading || form.invalid">
+            {{ loading ? 'Recherche…' : 'Continuer' }}
+        </button>
+    </div>
+</form>

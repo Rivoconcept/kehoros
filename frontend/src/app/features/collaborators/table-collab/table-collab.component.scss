@@ -25,6 +25,23 @@
   }
 }
 
+.action-hint {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--p-text-muted-color);
+}
+
+.collaborator-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.collaborator-actions button {
+  white-space: nowrap;
+}
+
 .error-message {
   display: flex;
   align-items: center;

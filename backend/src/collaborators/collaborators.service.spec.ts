@@ -34,7 +34,7 @@ describe('CollaboratorService', () => {
 
   it('creates a collaborator and normalizes Excel whitespace in email fields', async () => {
     const { collaboratorRepo, service } = createService();
-    collaboratorRepo.findOne.mockResolvedValue(null);
+    collaboratorRepo.findOneBy.mockResolvedValue(null);
 
     const result = await service.create({
       matricule: ' K1729 ',
@@ -58,15 +58,20 @@ describe('CollaboratorService', () => {
 
   it('rejects creation when the matricule or email is already in use', async () => {
     const { collaboratorRepo, service } = createService();
-    collaboratorRepo.findOne.mockResolvedValue({ matricule: 'K1729' });
+    collaboratorRepo.findOneBy
+      .mockResolvedValueOnce({ matricule: 'K1729' })
+      .mockResolvedValueOnce(null);
 
-    await expect(
-      service.create({
-        matricule: 'K1729',
-        nom: 'Test',
-        email: 'test@example.test',
+    await expect(service.create({
+      matricule: 'K1729',
+      nom: 'Test',
+      email: 'test@example.test',
+    })).rejects.toMatchObject({
+      constructor: ConflictException,
+      response: expect.objectContaining({
+        message: 'Un collaborateur existe déjà avec le matricule « K1729 ».',
       }),
-    ).rejects.toThrow(ConflictException);
+    });
     expect(collaboratorRepo.save).not.toHaveBeenCalled();
   });
 

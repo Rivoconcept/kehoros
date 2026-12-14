@@ -50,11 +50,19 @@ export class CollaboratorService {
 
   async create(dto: CreateCollaboratorDto): Promise<Collaborators> {
     const normalizedDto = this.normalize(dto);
-    const existing = await this.collaboratorRepo.findOne({
-      where: [{ matricule: normalizedDto.matricule }, { email: normalizedDto.email }],
-    });
-    if (existing) {
-      throw new ConflictException('A collaborator with this matricule or email already exists');
+    const [existingMatricule, existingEmail] = await Promise.all([
+      this.collaboratorRepo.findOneBy({ matricule: normalizedDto.matricule }),
+      this.collaboratorRepo.findOneBy({ email: normalizedDto.email }),
+    ]);
+    if (existingMatricule || existingEmail) {
+      const conflicts = [
+        existingMatricule && `le matricule « ${normalizedDto.matricule} »`,
+        existingEmail && `l’adresse e-mail « ${normalizedDto.email} »`,
+      ].filter((conflict): conflict is string => Boolean(conflict));
+
+      throw new ConflictException(
+        `Un collaborateur existe déjà avec ${conflicts.join(' et ')}.`,
+      );
     }
 
     return this.collaboratorRepo.save(this.collaboratorRepo.create(normalizedDto));

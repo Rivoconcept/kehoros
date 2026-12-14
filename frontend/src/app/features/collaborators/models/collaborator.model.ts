@@ -21,3 +21,24 @@ export interface Collaborator {
   updatedAt: string;
 }
 
+export interface CreateCollaboratorPayload {
+  matricule: string;
+  nom: string;
+  prenoms?: string;
+  email: string;
+  fonction?: string;
+  niveau?: string;
+  pole?: string;
+  departement?: string;
+  manager?: string;
+  supervisor?: string;
+  pays?: string;
+  equipeFr?: string;
+  verticale?: string;
+  accesDrive?: boolean;
+  abilityDelegation?: boolean;
+  delegatedMail?: string;
+  noticed?: string;
+}
+
+export type UpdateCollaboratorPayload = Partial<Omit<CreateCollaboratorPayload, 'matricule'>>;

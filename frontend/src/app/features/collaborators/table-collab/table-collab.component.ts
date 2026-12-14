@@ -1,21 +1,33 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, OnInit, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FilterSlash } from '@primeicons/angular/filter-slash';
 import { FileExport } from '@primeicons/angular/file-export';
 import { Search } from '@primeicons/angular/search';
 import { finalize, timeout } from 'rxjs';
 import { ButtonModule } from 'primeng/button';
+import { ConfirmationService } from 'primeng/api';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { InputTextModule } from 'primeng/inputtext';
 import { Table, TableFilterEvent, TableModule } from 'primeng/table';
 import { Collaborator } from '../models/collaborator.model';
 import { CollaboratorsService } from '../services/collaborators.service';
+import { DialogService, DynamicDialogModule, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { RegisterCollaboratorComponent } from '../register-collaborator/register-collaborator.component';
+import { FindCollaboratorComponent } from '../find-collaborator/find-collaborator.component';
 
 interface ExportColumn {
     field: string;
     header: string;
+}
+
+interface TableColumnHeader {
+    field: keyof Collaborator & string;
+    header: string;
+    minWidth: string;
+    frozen?: boolean;
 }
 
 @Component({
@@ -32,19 +44,50 @@ interface ExportColumn {
         InputIconModule,
         FilterSlash,
         Search,
-        FileExport
+        FileExport,
+        DynamicDialogModule,
+        ConfirmDialogModule
     ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [DialogService, ConfirmationService],
 })
-export class TableCollabComponent implements OnInit {
+export class TableCollabComponent implements OnInit, OnDestroy {
     collaborators = signal<Collaborator[]>([]);
     loading = signal(false);
     error = signal('');
     filteredCount = signal(0);
+    deleting = signal(false);
 
     searchValue = '';
 
+    headerCols: TableColumnHeader[] = [
+        { field: 'matricule', header: 'Matricule', minWidth: '7rem', frozen: true },
+        { field: 'prenoms', header: 'Prénom', minWidth: '14rem' },
+        { field: 'nom', header: 'Nom', minWidth: '14rem' },
+        { field: 'email', header: 'E-mail', minWidth: '11rem' },
+        { field: 'fonction', header: 'Fonction', minWidth: '14rem' },
+        { field: 'niveau', header: 'Niveau', minWidth: '8rem' },
+        { field: 'departement', header: 'Département', minWidth: '8rem' },
+        { field: 'pole', header: 'Pôle', minWidth: '13rem' },
+        { field: 'manager', header: 'Responsable', minWidth: '14rem' },
+        { field: 'supervisor', header: 'Superviseur', minWidth: '14rem' },
+        { field: 'pays', header: 'Pays', minWidth: '12rem' },
+        { field: 'abilityDelegation', header: 'Délégation autorisée', minWidth: '14rem' },
+        { field: 'delegatedMail', header: 'Adresse e-mail déléguée', minWidth: '18rem' }
+    ];
+
     constructor(private collaboratorsService: CollaboratorsService) {}
+    dialogService = inject(DialogService);
+    confirmationService = inject(ConfirmationService);
+
+    ref: DynamicDialogRef | null = null;
+
+    ngOnDestroy(): void {
+        if (this.ref) {
+            this.ref.close();
+        }
+    }
+
 
     ngOnInit(): void {
         this.loadCollaborators();
@@ -96,12 +139,6 @@ export class TableCollabComponent implements OnInit {
         this.filteredCount.set(count);
     }
 
-    clear(table: Table): void {
-        this.searchValue = '';
-        table.clear();
-        this.filteredCount.set(this.collaborators().length);
-    }
-
     getInitials(collaborator: Collaborator): string {
         return [collaborator.prenoms, collaborator.nom]
             .filter((name): name is string => Boolean(name))
@@ -122,5 +159,88 @@ export class TableCollabComponent implements OnInit {
         }
 
         return 'Impossible de charger les collaborateurs. Réessayez.';
+    }
+
+    showNewCollabForm(): void {
+        this.openCollaboratorForm('Nouveau collaborateur');
+    }
+
+    showUpdateCollabForm(): void {
+        this.findCollaborator('Rechercher le collaborateur à modifier', (collaborator) => {
+            this.openCollaboratorForm('Modifier le collaborateur', collaborator);
+        });
+    }
+
+    lookupCollaboratorForDeletion(): void {
+        if (this.deleting()) return;
+
+        this.findCollaborator('Rechercher le collaborateur à supprimer', (collaborator) => {
+            this.confirmDeleteCollaborator(collaborator);
+        });
+    }
+
+    private confirmDeleteCollaborator(collaborator: Collaborator): void {
+
+        this.confirmationService.confirm({
+            header: 'Supprimer le collaborateur',
+            message: `Voulez-vous vraiment supprimer ${collaborator.prenoms ?? ''} ${collaborator.nom} (${collaborator.matricule}) ? Cette action supprimera également son compte utilisateur lié, s’il existe.`,
+            icon: 'pi pi-exclamation-triangle',
+            acceptLabel: 'Supprimer',
+            rejectLabel: 'Annuler',
+            accept: () => this.deleteCollaborator(collaborator),
+        });
+    }
+
+    private findCollaborator(header: string, onFound: (collaborator: Collaborator) => void): void {
+        const ref = this.dialogService.open(FindCollaboratorComponent, {
+            header,
+            modal: true,
+            width: '32rem',
+            closable: true,
+            breakpoints: {
+                '640px': '90vw'
+            }
+        });
+        if (!ref) return;
+
+        this.ref = ref;
+        ref.onClose.subscribe((collaborator: Collaborator | undefined) => {
+            if (collaborator) onFound(collaborator);
+        });
+    }
+
+    private openCollaboratorForm(header: string, collaborator?: Collaborator): void {
+        this.ref = this.dialogService.open(RegisterCollaboratorComponent, {
+            header,
+            modal: true,
+            width: '50rem',
+            closable: true,
+            contentStyle: { overflow: 'auto' },
+            breakpoints: {
+                '960px': '75vw',
+                '640px': '90vw'
+            },
+            data: collaborator ? { collaborator } : undefined,
+        });
+
+        this.ref?.onClose.subscribe((collaborator: Collaborator | undefined) => {
+            if (collaborator) {
+                this.loadCollaborators();
+            }
+        });
+    }
+
+    private deleteCollaborator(collaborator: Collaborator): void {
+        this.deleting.set(true);
+        this.error.set('');
+
+        this.collaboratorsService.delete(collaborator.matricule).pipe(
+            finalize(() => this.deleting.set(false)),
+        ).subscribe({
+            next: () => {
+                this.loadCollaborators();
+            },
+            error: (error: unknown) => this.error.set(this.getErrorMessage(error)),
+        });
     }
 }
