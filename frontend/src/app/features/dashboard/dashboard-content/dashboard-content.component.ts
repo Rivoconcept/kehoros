@@ -5,6 +5,7 @@ import { TemplateListComponent } from '../../forms/templates/template-list.compo
 import { UsersListComponent } from '../../users/users-list/users-list.component';
 import { BuilderComponent } from '../../forms/builder/components/builder.component';
 import { TableCollabComponent } from '../../collaborators/table-collab/table-collab.component';
+import { ComputersComponent } from '../../inventory/computers/computers.component';
 
 export interface StatCardItem {
   icon: string;
@@ -32,7 +33,8 @@ export const INITIAL_STATS: StatCardItem[] = [
     UsersListComponent,
     BuilderComponent,
     TableCollabComponent,
-  ],
+    ComputersComponent
+],
 })
 export class DashboardContentComponent {
   activeSection = input.required<string>();

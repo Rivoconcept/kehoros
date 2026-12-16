@@ -1,0 +1,92 @@
+<section class="computers-page">
+    <header class="page-header flex w-full justify-content-between align-items-center">
+        <div>
+            <h1>Ordinateurs</h1>
+            <p>
+                <strong>{{ filteredCount() }}</strong> ordinateur(s) affiché(s)
+                @if (filteredCount() !== computers().length) {
+                    <span>sur {{ computers().length }} référencé(s)</span>
+                } @else {
+                    <span>référencé(s)</span>
+                }
+            </p>
+        </div>
+    </header>
+
+    @if (error()) {
+        <div class="error-message" role="alert">
+            <span>{{ error() }}</span>
+            <button type="button" class="retry-button" (click)="loadComputers()">Réessayer</button>
+        </div>
+    }
+
+    <app-data-table
+        class="computers-table"
+        [value]="computers()"
+        [columns]="headerCols"
+        [exportColumns]="exportCols()"
+        [globalFilterFields]="globalFilterFields"
+        [loading]="loading()"
+        [showClearButton]="true"
+        tableMinWidth="122rem"
+        searchPlaceholder="Rechercher un ordinateur..."
+        emptyMessage="Aucun ordinateur enregistré."
+        filteredEmptyMessage="Aucun ordinateur ne correspond à la recherche."
+        (filteredCountChange)="onFilteredCountChange($event)"
+    >
+        <ng-template #row let-computer>
+            <td pFrozenColumn>
+                <span class="font-mono text-xs font-semibold text-surface-700 dark:text-surface-200">
+                    {{ computer.label || '—' }}
+                </span>
+            </td>
+            <td class="text-sm">
+                {{ getTypeLabel(computer.type) }}
+            </td>
+            <td class="text-sm text-surface-900 dark:text-surface-0">
+                {{ computer.brand || '—' }}
+            </td>
+            <td class="text-sm text-surface-900 dark:text-surface-0">
+                {{ computer.model || '—' }}
+            </td>
+            <td class="text-sm text-surface-600 dark:text-surface-300">
+                {{ computer.processor || '—' }}
+            </td>
+            <td class="text-sm tabular-nums">
+                {{ computer.ram || '—' }}
+            </td>
+            <td class="text-sm tabular-nums">
+                {{ computer.storageCapacity || '—' }}
+            </td>
+            <td class="text-sm text-surface-600 dark:text-surface-300">
+                {{ computer.osVersion || '—' }}
+            </td>
+            <td class="text-sm">
+                {{ computer.location || '—' }}
+            </td>
+            <td class="text-sm">
+                {{ formatCollaborator(computer) }}
+            </td>
+            <td>
+                @if (computer.status) {
+                    <p-tag
+                        [value]="getStatusLabel(computer.status)"
+                        [severity]="getStatusSeverity(computer.status)"
+                    />
+                } @else {
+                    <span class="text-sm text-surface-400">—</span>
+                }
+            </td>
+            <td>
+                @if (computer.technicalStatus) {
+                    <p-tag
+                        [value]="getTechnicalStatusLabel(computer.technicalStatus)"
+                        [severity]="getTechnicalStatusSeverity(computer.technicalStatus)"
+                    />
+                } @else {
+                    <span class="text-sm text-surface-400">—</span>
+                }
+            </td>
+        </ng-template>
+    </app-data-table>
+</section>

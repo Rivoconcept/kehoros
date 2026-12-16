@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy, signal, OnDestroy, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, NavigationEnd, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 import { AuthService } from '../../core/services/auth.service';
 import { NavbarDashboardComponent } from './navbar-dashboard/navbar-dashboard.component';
@@ -20,8 +20,6 @@ interface NavMenuItem {
   selector: 'app-dashboard',
   imports: [
     CommonModule,
-    RouterLink,
-    RouterLinkActive,
     SidebarModule,
     CardModule,
     NavbarDashboardComponent,

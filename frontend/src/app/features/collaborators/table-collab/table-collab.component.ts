@@ -1,34 +1,28 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, computed, signal, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { FilterSlash } from '@primeicons/angular/filter-slash';
-import { FileExport } from '@primeicons/angular/file-export';
-import { Search } from '@primeicons/angular/search';
-import { finalize, timeout } from 'rxjs';
-import { ButtonModule } from 'primeng/button';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    OnDestroy,
+    OnInit,
+    computed,
+    inject,
+    signal,
+} from '@angular/core';
 import { ConfirmationService } from 'primeng/api';
+import { ButtonModule } from 'primeng/button';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { Table, TableFilterEvent, TableModule } from 'primeng/table';
-import { Collaborator } from '../models/collaborator.model';
-import { CollaboratorsService } from '../services/collaborators.service';
 import { DialogService, DynamicDialogModule, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { RegisterCollaboratorComponent } from '../register-collaborator/register-collaborator.component';
+import { TableModule } from 'primeng/table';
+import { finalize, timeout } from 'rxjs';
+import {
+    DataTableColumn,
+    DataTableComponent,
+    DataTableExportColumn,
+} from '../../../shared/components/data-table/data-table.component';
 import { FindCollaboratorComponent } from '../find-collaborator/find-collaborator.component';
-
-interface ExportColumn {
-    field: string;
-    header: string;
-}
-
-interface TableColumnHeader {
-    field: keyof Collaborator & string;
-    header: string;
-    minWidth: string;
-    frozen?: boolean;
-}
+import { Collaborator } from '../models/collaborator.model';
+import { RegisterCollaboratorComponent } from '../register-collaborator/register-collaborator.component';
+import { CollaboratorsService } from '../services/collaborators.service';
 
 @Component({
     selector: 'app-table-collab',
@@ -36,31 +30,44 @@ interface TableColumnHeader {
     templateUrl: './table-collab.component.html',
     standalone: true,
     imports: [
-        FormsModule,
-        TableModule,
         ButtonModule,
-        InputTextModule,
-        IconFieldModule,
-        InputIconModule,
-        FilterSlash,
-        Search,
-        FileExport,
+        ConfirmDialogModule,
+        DataTableComponent,
         DynamicDialogModule,
-        ConfirmDialogModule
+        TableModule,
     ],
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [DialogService, ConfirmationService],
 })
 export class TableCollabComponent implements OnInit, OnDestroy {
+    private collaboratorsService = inject(CollaboratorsService);
+    dialogService = inject(DialogService);
+    confirmationService = inject(ConfirmationService);
+
     collaborators = signal<Collaborator[]>([]);
     loading = signal(false);
     error = signal('');
     filteredCount = signal(0);
     deleting = signal(false);
 
-    searchValue = '';
+    globalFilterFields: string[] = [
+        'matricule',
+        'prenoms',
+        'nom',
+        'email',
+        'fonction',
+        'niveau',
+        'departement',
+        'equipeFr',
+        'pole',
+        'manager',
+        'supervisor',
+        'pays',
+        'abilityDelegation',
+        'delegatedMail',
+    ];
 
-    headerCols: TableColumnHeader[] = [
+    headerCols: DataTableColumn[] = [
         { field: 'matricule', header: 'Matricule', minWidth: '7rem', frozen: true },
         { field: 'prenoms', header: 'Prénom', minWidth: '14rem' },
         { field: 'nom', header: 'Nom', minWidth: '14rem' },
@@ -73,43 +80,10 @@ export class TableCollabComponent implements OnInit, OnDestroy {
         { field: 'supervisor', header: 'Superviseur', minWidth: '14rem' },
         { field: 'pays', header: 'Pays', minWidth: '12rem' },
         { field: 'abilityDelegation', header: 'Délégation autorisée', minWidth: '14rem' },
-        { field: 'delegatedMail', header: 'Adresse e-mail déléguée', minWidth: '18rem' }
+        { field: 'delegatedMail', header: 'Adresse e-mail déléguée', minWidth: '18rem' },
     ];
 
-    constructor(private collaboratorsService: CollaboratorsService) {}
-    dialogService = inject(DialogService);
-    confirmationService = inject(ConfirmationService);
-
-    ref: DynamicDialogRef | null = null;
-
-    ngOnDestroy(): void {
-        if (this.ref) {
-            this.ref.close();
-        }
-    }
-
-
-    ngOnInit(): void {
-        this.loadCollaborators();
-    }
-
-    loadCollaborators(): void {
-        this.loading.set(true);
-        this.error.set('');
-
-        this.collaboratorsService.getAll().pipe(
-            timeout({ first: 15000 }),
-            finalize(() => this.loading.set(false)),
-        ).subscribe({
-            next: (collaborators) => {
-                this.collaborators.set(collaborators);
-                this.filteredCount.set(collaborators.length);
-            },
-            error: (error: unknown) => this.error.set(this.getErrorMessage(error)),
-        });
-    }
-
-    cols = computed<ExportColumn[]>(() => [
+    exportCols = computed<DataTableExportColumn[]>(() => [
         { field: 'matricule', header: 'Matricule' },
         { field: 'prenoms', header: 'Prénom' },
         { field: 'nom', header: 'Nom' },
@@ -123,19 +97,41 @@ export class TableCollabComponent implements OnInit, OnDestroy {
         { field: 'supervisor', header: 'Superviseur' },
         { field: 'pays', header: 'Pays' },
         { field: 'abilityDelegation', header: 'Délégation autorisée' },
-        { field: 'delegatedMail', header: 'Adresse e-mail déléguée' }
+        { field: 'delegatedMail', header: 'Adresse e-mail déléguée' },
     ]);
 
-    onGlobalFilter(table: Table, event: Event): void {
-        const target = event.target as HTMLInputElement | null;
-        const value = target?.value ?? '';
-        table.filterGlobal(value, 'contains');
+    ref: DynamicDialogRef | null = null;
+
+    ngOnInit(): void {
+        this.loadCollaborators();
     }
 
-    onTableFilter(event: TableFilterEvent): void {
-        const count = Array.isArray(event.filteredValue)
-            ? event.filteredValue.length
-            : this.collaborators().length;
+    ngOnDestroy(): void {
+        if (this.ref) {
+            this.ref.close();
+        }
+    }
+
+    loadCollaborators(): void {
+        this.loading.set(true);
+        this.error.set('');
+
+        this.collaboratorsService
+            .getAll()
+            .pipe(
+                timeout({ first: 15000 }),
+                finalize(() => this.loading.set(false)),
+            )
+            .subscribe({
+                next: (collaborators) => {
+                    this.collaborators.set(collaborators);
+                    this.filteredCount.set(collaborators.length);
+                },
+                error: (error: unknown) => this.error.set(this.getErrorMessage(error)),
+            });
+    }
+
+    onFilteredCountChange(count: number): void {
         this.filteredCount.set(count);
     }
 
@@ -145,20 +141,6 @@ export class TableCollabComponent implements OnInit, OnDestroy {
             .map((name) => name.trim().charAt(0))
             .join('')
             .toLocaleUpperCase();
-    }
-
-    private getErrorMessage(error: unknown): string {
-        if (error instanceof HttpErrorResponse) {
-            const message = error.error?.message;
-            if (Array.isArray(message)) return message.join(' ');
-            if (typeof message === 'string') return message;
-        }
-
-        if (error instanceof Error && error.name === 'TimeoutError') {
-            return 'Le chargement des collaborateurs a dépassé le délai. Réessayez.';
-        }
-
-        return 'Impossible de charger les collaborateurs. Réessayez.';
     }
 
     showNewCollabForm(): void {
@@ -180,7 +162,6 @@ export class TableCollabComponent implements OnInit, OnDestroy {
     }
 
     private confirmDeleteCollaborator(collaborator: Collaborator): void {
-
         this.confirmationService.confirm({
             header: 'Supprimer le collaborateur',
             message: `Voulez-vous vraiment supprimer ${collaborator.prenoms ?? ''} ${collaborator.nom} (${collaborator.matricule}) ? Cette action supprimera également son compte utilisateur lié, s’il existe.`,
@@ -198,8 +179,8 @@ export class TableCollabComponent implements OnInit, OnDestroy {
             width: '32rem',
             closable: true,
             breakpoints: {
-                '640px': '90vw'
-            }
+                '640px': '90vw',
+            },
         });
         if (!ref) return;
 
@@ -218,7 +199,7 @@ export class TableCollabComponent implements OnInit, OnDestroy {
             contentStyle: { overflow: 'auto' },
             breakpoints: {
                 '960px': '75vw',
-                '640px': '90vw'
+                '640px': '90vw',
             },
             data: collaborator ? { collaborator } : undefined,
         });
@@ -234,13 +215,28 @@ export class TableCollabComponent implements OnInit, OnDestroy {
         this.deleting.set(true);
         this.error.set('');
 
-        this.collaboratorsService.delete(collaborator.matricule).pipe(
-            finalize(() => this.deleting.set(false)),
-        ).subscribe({
-            next: () => {
-                this.loadCollaborators();
-            },
-            error: (error: unknown) => this.error.set(this.getErrorMessage(error)),
-        });
+        this.collaboratorsService
+            .delete(collaborator.matricule)
+            .pipe(finalize(() => this.deleting.set(false)))
+            .subscribe({
+                next: () => {
+                    this.loadCollaborators();
+                },
+                error: (error: unknown) => this.error.set(this.getErrorMessage(error)),
+            });
+    }
+
+    private getErrorMessage(error: unknown): string {
+        if (error instanceof HttpErrorResponse) {
+            const message = error.error?.message;
+            if (Array.isArray(message)) return message.join(' ');
+            if (typeof message === 'string') return message;
+        }
+
+        if (error instanceof Error && error.name === 'TimeoutError') {
+            return 'Le chargement des collaborateurs a dépassé le délai. Réessayez.';
+        }
+
+        return 'Impossible de charger les collaborateurs. Réessayez.';
     }
 }

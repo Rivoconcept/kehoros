@@ -1,0 +1,133 @@
+<div class="data-table-wrapper rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-0 dark:bg-surface-900 shadow-sm overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-surface-200 dark:border-surface-700 bg-surface-50/70 dark:bg-surface-800/40">
+        <div class="flex flex-wrap items-center gap-2">
+            @if (showClearButton()) {
+                <button
+                    pButton
+                    type="button"
+                    class="table-action"
+                    (click)="clear()"
+                    aria-label="Effacer les filtres"
+                >
+                    <svg data-p-icon="filter-slash" />
+                    <span>Effacer les filtres</span>
+                </button>
+            }
+
+            <p-iconfield iconPosition="left">
+                <p-inputicon>
+                    <svg data-p-icon="search" />
+                </p-inputicon>
+                <input
+                    pInputText
+                    type="search"
+                    [(ngModel)]="searchValue"
+                    (input)="onGlobalFilter($event)"
+                    [placeholder]="searchPlaceholder()"
+                    [attr.aria-label]="searchPlaceholder()"
+                    class="w-52 sm:w-64 !py-1.5 !text-sm"
+                />
+            </p-iconfield>
+        </div>
+
+        <div class="ml-auto flex flex-wrap items-center justify-end gap-3">
+            <ng-content select="[toolbar-actions]" />
+
+            @if (showExportButton()) {
+                <button
+                    pButton
+                    type="button"
+                    class="table-action"
+                    (click)="exportCSV()"
+                    aria-label="Exporter la liste en CSV"
+                >
+                    <svg data-p-icon="file-export" />
+                    <span>Exporter</span>
+                </button>
+            }
+        </div>
+    </div>
+
+    <p-table
+        #dt
+        [value]="value()"
+        [columns]="resolvedExportColumns()"
+        [loading]="loading()"
+        [dataKey]="dataKey()"
+        size="small"
+        [scrollable]="true"
+        [scrollHeight]="scrollHeight()"
+        sortMode="multiple"
+        removableSort
+        [globalFilterFields]="globalFilterFields()"
+        (onFilter)="onTableFilter($event)"
+        [tableStyle]="{ 'min-width': tableMinWidth() }"
+    >
+        <ng-template #header>
+            <tr>
+                @for (col of columns(); track col.field) {
+                    @if (col.frozen) {
+                        <th
+                            pFrozenColumn
+                            [pSortableColumn]="col.field"
+                            [style.min-width]="col.minWidth ?? '10rem'"
+                        >
+                            <div class="flex items-center justify-between gap-2">
+                                <span>{{ col.header }}</span>
+                                <p-sort-icon [field]="col.field" />
+                                <p-column-filter
+                                    [field]="col.field"
+                                    type="text"
+                                    display="menu"
+                                    matchMode="contains"
+                                    [showOperator]="false"
+                                    [showMatchModes]="false"
+                                    [showAddButton]="false"
+                                />
+                            </div>
+                        </th>
+                    } @else {
+                        <th
+                            [pSortableColumn]="col.field"
+                            [style.min-width]="col.minWidth ?? '10rem'"
+                        >
+                            <div class="flex items-center justify-between gap-2">
+                                <span>{{ col.header }}</span>
+                                <p-sort-icon [field]="col.field" />
+                                <p-column-filter
+                                    [field]="col.field"
+                                    type="text"
+                                    display="menu"
+                                    matchMode="contains"
+                                    [showOperator]="false"
+                                    [showMatchModes]="false"
+                                    [showAddButton]="false"
+                                />
+                            </div>
+                        </th>
+                    }
+                }
+            </tr>
+        </ng-template>
+
+        <ng-template #body let-item>
+            @if (rowTemplate(); as tpl) {
+                <tr class="hover:bg-surface-50 dark:hover:bg-surface-800/50 transition-colors">
+                    <ng-container *ngTemplateOutlet="tpl; context: { $implicit: item }" />
+                </tr>
+            }
+        </ng-template>
+
+        <ng-template #emptymessage>
+            <tr>
+                <td [attr.colspan]="columns().length || 1" class="py-10 text-center text-sm text-surface-500 dark:text-surface-400">
+                    @if (searchValue.trim() || hasColumnFilters) {
+                        {{ filteredEmptyMessage() }}
+                    } @else {
+                        {{ emptyMessage() }}
+                    }
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

@@ -4,8 +4,6 @@ import { AvatarModule } from 'primeng/avatar';
 import { ToolbarModule } from 'primeng/toolbar';
 import { Popover, PopoverModule } from 'primeng/popover';
 
-import { Search } from '@primeicons/angular/search';
-
 export interface CurrentUser {
   name: string;
   email: string;
@@ -14,7 +12,7 @@ export interface CurrentUser {
 }
 
 @Component({
-  imports: [Popover, PopoverModule, ButtonModule, AvatarModule, ToolbarModule, Search],
+  imports: [Popover, PopoverModule, ButtonModule, AvatarModule, ToolbarModule],
   selector: 'app-navbar-dashboard',
   styleUrl: './navbar-dashboard.component.scss',
   templateUrl: './navbar-dashboard.component.html',
