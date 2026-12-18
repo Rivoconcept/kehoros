@@ -1,53 +1,29 @@
 .scale-field {
-
-    width:100%;
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:8px;
-
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-
-
 
 .header {
-
-    display:flex;
-
-    justify-content:flex-end;
-
-    align-items:center;
-
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
 }
-
-
 
 .value {
-
-    font-weight:bold;
-
+  font-weight: bold;
+  color: var(--p-text-color, inherit);
 }
 
-
-
-mat-slider {
-
-    width:100%;
-
+.scale-slider {
+  width: 100%;
+  display: block;
 }
-
-
 
 .labels {
-
-    display:flex;
-
-    justify-content:space-between;
-
-    color:#777;
-
-    font-size:12px;
-
+  display: flex;
+  justify-content: space-between;
+  color: var(--p-text-muted-color, #777);
+  font-size: 12px;
 }

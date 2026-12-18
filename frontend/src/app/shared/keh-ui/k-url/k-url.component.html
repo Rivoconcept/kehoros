@@ -1,25 +1,14 @@
 <app-field-container
-
-    [Question]="Question"
-
-    [control]="control"
-
+  [Question]="Question"
+  [control]="control"
 >
-
-
-    <input
-
-        matInput
-
-        type="url"
-
-        [formControl]="control"
-
-        [placeholder]="Question.placeholder || 'https://example.com'"
-
-        [readonly]="Question.readOnly ?? false"
-
-    >
-
-
+  <input
+    pInputText
+    fluid
+    type="url"
+    [formControl]="control"
+    [placeholder]="Question.placeholder || 'https://example.com'"
+    [readonly]="Question.readOnly ?? false"
+    class="url-field"
+  />
 </app-field-container>

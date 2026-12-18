@@ -13,37 +13,15 @@
                 </p>
                 <small class="action-hint">Les boutons Update et Delete vous demanderont le matricule concerné.</small>
             </div>
-            <div class="collaborator-actions">
-                <button
-                    pButton
-                    type="button"
-                    class="create-btn"
-                    (click)="showNewCollabForm()"
-                >
-                    <i class="pi pi-plus" aria-hidden="true"></i>
-                    <span>New Collab</span>
-                </button>
-                <button
-                    pButton
-                    type="button"
-                    class="table-action"
-                    (click)="showUpdateCollabForm()"
-                >
-                    <i class="pi pi-pencil" aria-hidden="true"></i>
-                    <span>Update Collab</span>
-                </button>
-                <button
-                    pButton
-                    type="button"
-                    class="table-action"
-                    severity="danger"
-                    (click)="lookupCollaboratorForDeletion()"
-                    [disabled]="deleting()"
-                >
-                    <i class="pi pi-trash" aria-hidden="true"></i>
-                    <span>Delete Collab</span>
-                </button>
-            </div>
+            <app-crud-toolbar
+                createLabel="New Collab"
+                updateLabel="Update Collab"
+                deleteLabel="Delete Collab"
+                [deleteDisabled]="deleting()"
+                (create)="showNewCollabForm()"
+                (update)="showUpdateCollabForm()"
+                (delete)="lookupCollaboratorForDeletion()"
+            />
         </div>
     </header>
 

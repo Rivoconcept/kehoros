@@ -1,158 +1,50 @@
 <div class="phone-container">
-
-
-    <mat-form-field
-
-        appearance="outline"
-
-        class="country-field"
-
-    >
-
-
-        <mat-label>
-            Country
-        </mat-label>
-
-
-
-        <mat-select
-
-            [value]="selectedCountry"
-
-            (selectionChange)="updateCountry($event.value)"
-
-            [disabled]="Question.readOnly"
-
-        >
-
-
-            @for(country of countries; track country.code){
-
-
-                <mat-option
-
-                    [value]="country.code"
-
-                >
-
-                    {{country.name}}
-
-                    ({{country.code}})
-
-                </mat-option>
-
-
-            }
-
-
-        </mat-select>
-
-
-    </mat-form-field>
-
-
-
-
-
-
-
-    <mat-form-field
-
-        appearance="outline"
-
-        class="number-field"
-
-    >
-
-
-        <mat-label>
-
-            {{Question.title || 'Phone number'}}
-
-        </mat-label>
-
-
-
-
-        <input
-
-
-            matInput
-
-
-            type="tel"
-
-
-            [value]="phoneValue"
-
-
-            (input)="updatePhone($any($event.target).value)"
-
-
-            [placeholder]="Question.placeholder || 'Phone number'"
-
-
-            [readonly]="Question.readOnly"
-
-
-            [required]="Question.required"
-
-
-        >
-
-
-
-    </mat-form-field>
-
-
-
+  <p-floatlabel variant="in" class="country-field">
+    <p-select
+      [inputId]="(Question?.id || 'phone') + '-country'"
+      [options]="countries"
+      optionLabel="displayLabel"
+      optionValue="code"
+      [ngModel]="selectedCountry"
+      [disabled]="isDisabled"
+      [fluid]="true"
+      (ngModelChange)="updateCountry($event)"
+    />
+    <label [for]="(Question?.id || 'phone') + '-country'">Country</label>
+  </p-floatlabel>
+
+  <p-floatlabel variant="in" class="number-field">
+    <input
+      pInputText
+      fluid
+      type="tel"
+      [id]="(Question?.id || 'phone') + '-number'"
+      [value]="phoneValue"
+      (input)="updatePhone($any($event.target).value)"
+      [placeholder]="Question?.placeholder || 'Phone number'"
+      [readonly]="isReadOnly"
+      [required]="isRequired"
+    />
+    <label [for]="(Question?.id || 'phone') + '-number'">
+      {{ Question?.title || 'Phone number' }}
+    </label>
+  </p-floatlabel>
 </div>
 
-
-
-
-
-
-
-@if(errorMessage){
-
-<div class="validation-error">
-
-    {{errorMessage}}
-
-</div>
-
+@if (errorMessage) {
+  <div class="validation-error">
+    {{ errorMessage }}
+  </div>
 }
 
-
-
-
-
-
-
-@if(Question.helpText){
-
-<div class="help-text">
-
-    {{Question.helpText}}
-
-</div>
-
+@if (Question?.helpText) {
+  <div class="help-text">
+    {{ Question.helpText }}
+  </div>
 }
 
-
-
-
-
-
-
-@if(Question.required){
-
-<div class="required">
-
-    * Required
-
-</div>
-
+@if (isRequired) {
+  <div class="required">
+    - Required
+  </div>
 }

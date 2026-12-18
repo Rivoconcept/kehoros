@@ -1,60 +1,29 @@
 <div class="date-field">
+  <p-floatlabel variant="in">
+    <p-datepicker
+      [inputId]="Question.id || 'date-picker'"
+      [formControl]="control"
+      [readonlyInput]="isReadOnly"
+      [disabled]="isReadOnly || control.disabled"
+      [required]="isRequired"
+      [minDate]="minDate"
+      [maxDate]="maxDate"
+      [showIcon]="true"
+      appendTo="body"
+    />
+    <label [for]="Question.id || 'date-picker'">
+      {{ Question.title || 'Date' }}
+    </label>
+  </p-floatlabel>
 
+  <app-field-errors
+    [control]="control"
+    [Question]="Question"
+  />
 
-    <mat-form-field appearance="outline">
-
-
-        <mat-label>
-
-            {{ Question.title || 'Date' }}
-
-        </mat-label>
-
-
-
-        <input
-
-            matInput
-
-            type="date"
-
-            [formControl]="control"
-
-            [readonly]="Question.readOnly"
-
-            [required]="Question.required"
-
-            [min]="Question.minDate || null"
-
-            [max]="Question.maxDate || null"
-
-        >
-
-
-    </mat-form-field>
-
-
-
-    <app-field-errors
-
-        [control]="control"
-
-        [Question]="Question">
-
-    </app-field-errors>
-
-
-
-
-    @if(Question.helpText){
-
-        <small class="help">
-
-            {{ Question.helpText }}
-
-        </small>
-
-    }
-
-
+  @if (Question.helpText) {
+    <small class="help">
+      {{ Question.helpText }}
+    </small>
+  }
 </div>

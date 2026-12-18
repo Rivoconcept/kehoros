@@ -1,17 +1,31 @@
 <section class="computers-page">
     <header class="page-header flex w-full justify-content-between align-items-center">
-        <div>
-            <h1>Ordinateurs</h1>
-            <p>
-                <strong>{{ filteredCount() }}</strong> ordinateur(s) affiché(s)
-                @if (filteredCount() !== computers().length) {
-                    <span>sur {{ computers().length }} référencé(s)</span>
-                } @else {
-                    <span>référencé(s)</span>
-                }
-            </p>
+        <div class="flex w-full justify-content-between align-items-center">
+            <div>
+                <h1>Ordinateurs</h1>
+                <p>
+                    <strong>{{ filteredCount() }}</strong> ordinateur(s) affiché(s)
+                    @if (filteredCount() !== computers().length) {
+                        <span>sur {{ computers().length }} référencé(s)</span>
+                    } @else {
+                        <span>référencé(s)</span>
+                    }
+                </p>
+                <small class="action-hint">Les boutons Update et Delete vous demanderont le libellé / tag concerné.</small>
+            </div>
+            <app-crud-toolbar
+                createLabel="New Computer"
+                updateLabel="Update Computer"
+                deleteLabel="Delete Computer"
+                [deleteDisabled]="deleting()"
+                (create)="showNewComputerForm()"
+                (update)="showUpdateComputerForm()"
+                (delete)="lookupComputerForDeletion()"
+            />
         </div>
     </header>
+
+    <p-confirmdialog />
 
     @if (error()) {
         <div class="error-message" role="alert">

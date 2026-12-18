@@ -1,45 +1,17 @@
-@if(Question){
-
-
-<div
-
-    class="label-container"
-
-    [class]="cssClass"
-
->
-
-
+@if (Question) {
+  <div class="label-container" [class]="cssClass">
     <span
-
-        [style.color]="labelColor"
-
-        [style]="labelStyle"
-
+      class="label-text"
+      [style.color]="labelColor"
+      [style]="labelStyle"
     >
-
-        {{labelText}}
-
+      {{ labelText }}
     </span>
 
-
-
-
-
-    @if(Question.helpText){
-
-
-        <small class="help">
-
-            {{Question.helpText}}
-
-        </small>
-
-
+    @if (Question.helpText) {
+      <small class="help">
+        {{ Question.helpText }}
+      </small>
     }
-
-
-</div>
-
-
+  </div>
 }

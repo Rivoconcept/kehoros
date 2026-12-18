@@ -1,104 +1,36 @@
 <div class="map-container">
+  <div class="map-header">
+    <span>
+      {{ Question.title || 'Map' }}
+    </span>
+  </div>
 
-
-    <div class="map-header">
-
-
-        <span>
-
-            {{ Question.title || 'Map' }}
-
-        </span>
-
-
+  <div class="map-placeholder">
+    <div class="marker" aria-hidden="true">
+      <i class="pi pi-map-marker"></i>
     </div>
 
-
-
-
-
-    <div class="map-placeholder">
-
-
-        <div class="marker">
-
-            📍
-
-        </div>
-
-
-
-
-
-        <div class="coordinates">
-
-
-            Latitude :
-            {{ latitude }}
-
-
-            <br>
-
-
-            Longitude :
-            {{ longitude }}
-
-
-            <br>
-
-
-            Zoom :
-            {{ zoom }}
-
-
-            <br>
-
-
-            Provider :
-            {{ provider }}
-
-
-
-        </div>
-
-
-
+    <div class="coordinates">
+      <span>Latitude : {{ latitude }}</span>
+      <span>Longitude : {{ longitude }}</span>
+      <span>Zoom : {{ zoom }}</span>
+      <span>Provider : {{ provider }}</span>
     </div>
+  </div>
 
+  <button
+    pButton
+    type="button"
+    class="map-button"
+    (click)="openMap()"
+  >
+    <i class="pi pi-external-link" aria-hidden="true"></i>
+    <span>Open map</span>
+  </button>
 
-
-
-
-
-    <button
-
-        type="button"
-
-        class="map-button"
-
-        (click)="openMap()"
-
-    >
-
-        Open map
-
-    </button>
-
-
-
-
-
-
-    @if(Question.helpText){
-
-        <small class="help">
-
-            {{ Question.helpText }}
-
-        </small>
-
-    }
-
-
-
+  @if (Question.helpText) {
+    <small class="help">
+      {{ Question.helpText }}
+    </small>
+  }
 </div>

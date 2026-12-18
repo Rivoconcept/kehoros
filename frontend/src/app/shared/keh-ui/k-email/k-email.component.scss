@@ -1,41 +1,22 @@
 .email-field {
-
-    width:100%;
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:6px;
-
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-
-
-mat-form-field {
-
-    width:100%;
-
+p-floatlabel,
+input[pInputText] {
+  width: 100%;
 }
-
-
 
 .help {
-
-    color:#777;
-
-    font-size:13px;
-
+  color: var(--p-text-muted-color, #777);
+  font-size: 13px;
 }
 
-
-
 .validation-error {
-
-    color:#d32f2f;
-
-    font-size:13px;
-
-    font-weight:500;
-
+  color: var(--p-red-600, #d32f2f);
+  font-size: 13px;
+  font-weight: 500;
 }

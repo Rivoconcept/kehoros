@@ -1,65 +1,21 @@
-@if(Question){
+@if (Question) {
+  <div class="divider-wrapper" [class]="cssClass">
+    <p-divider
+      align="left"
+      [style.width]="width"
+      [style.--p-divider-border-color]="color"
+    >
+      @if (Question.title) {
+        <span class="divider-title" [style]="style">
+          {{ Question.title }}
+        </span>
+      }
+    </p-divider>
 
-
-<div
-
-    class="divider-wrapper"
-
-    [class]="cssClass"
-
->
-
-
-    @if(Question.title){
-
-
-        <div
-
-            class="divider-title"
-
-            [style]="style"
-
-        >
-
-            {{Question.title}}
-
-        </div>
-
-
+    @if (Question.description) {
+      <small class="description">
+        {{ Question.description }}
+      </small>
     }
-
-
-
-
-
-    <div
-
-        class="divider-line"
-
-        [style.background]="color"
-
-        [style.width]="width"
-
-    ></div>
-
-
-
-
-
-    @if(Question.description){
-
-
-        <small class="description">
-
-            {{Question.description}}
-
-        </small>
-
-
-    }
-
-
-</div>
-
-
+  </div>
 }

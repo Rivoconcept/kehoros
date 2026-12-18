@@ -1,23 +1,14 @@
 <app-field-container
-
-    [Question]="Question"
-
-    [control]="control"
-
+  [Question]="Question"
+  [control]="control"
 >
-
-
-    <input
-
-        matInput
-
-        type="time"
-
-        [formControl]="control"
-
-        [readonly]="Question.readOnly ?? false"
-
-    >
-
-
+  <p-datepicker
+    [formControl]="control"
+    [timeOnly]="true"
+    [readonlyInput]="isReadOnly"
+    [disabled]="isDisabled"
+    [fluid]="true"
+    appendTo="body"
+    class="time-field"
+  />
 </app-field-container>

@@ -1,23 +1,18 @@
 <app-field-container
-
-    [Question]="Question"
-
-    [control]="control"
-
+  [Question]="Question"
+  [control]="control"
 >
-
-
-    <mat-slide-toggle
-
-        [formControl]="control"
-
-        [disabled]="Question.readOnly ?? false"
-
+  <div class="switch-field">
+    <p-toggleswitch
+      [inputId]="Question.id || 'switch-input'"
+      [formControl]="control"
+      [disabled]="isDisabled"
+    />
+    <label
+      [for]="Question.id || 'switch-input'"
+      class="switch-label"
     >
-
-        {{ Question.title || 'Switch' }}
-
-    </mat-slide-toggle>
-
-
+      {{ Question.title || 'Switch' }}
+    </label>
+  </div>
 </app-field-container>

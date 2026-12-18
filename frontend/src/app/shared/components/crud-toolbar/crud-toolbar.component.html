@@ -1,0 +1,35 @@
+<div class="crud-actions">
+    <button
+        pButton
+        type="button"
+        class="create-btn"
+        [disabled]="createDisabled()"
+        (click)="create.emit()"
+    >
+        <i class="pi pi-plus" aria-hidden="true"></i>
+        <span>{{ createLabel() }}</span>
+    </button>
+
+    <button
+        pButton
+        type="button"
+        class="table-action"
+        [disabled]="updateDisabled()"
+        (click)="update.emit()"
+    >
+        <i class="pi pi-pencil" aria-hidden="true"></i>
+        <span>{{ updateLabel() }}</span>
+    </button>
+
+    <button
+        pButton
+        type="button"
+        class="table-action"
+        severity="danger"
+        [disabled]="deleteDisabled()"
+        (click)="delete.emit()"
+    >
+        <i class="pi pi-trash" aria-hidden="true"></i>
+        <span>{{ deleteLabel() }}</span>
+    </button>
+</div>

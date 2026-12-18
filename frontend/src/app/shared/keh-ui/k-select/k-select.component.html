@@ -1,41 +1,16 @@
 <app-field-container
-
-    [Question]="Question"
-
-    [control]="control"
-
+  [Question]="Question"
+  [control]="control"
 >
-
-
-    <mat-select
-
-        [formControl]="control"
-
-        [placeholder]="Question.placeholder || ''"
-
-        [disabled]="Question.readOnly ?? false"
-
-    >
-
-
-        @for(option of Question.options; track option.id){
-
-
-            <mat-option
-
-                [value]="option.value"
-
-            >
-
-                {{ option.label }}
-
-            </mat-option>
-
-
-        }
-
-
-    </mat-select>
-
-
+  <p-select
+    [formControl]="control"
+    [options]="Question.options ?? []"
+    optionLabel="label"
+    optionValue="value"
+    [placeholder]="Question.placeholder || ''"
+    [disabled]="isDisabled"
+    [fluid]="true"
+    appendTo="body"
+    class="select-field"
+  />
 </app-field-container>

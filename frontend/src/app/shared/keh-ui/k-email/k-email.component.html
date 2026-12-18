@@ -1,62 +1,27 @@
 <div class="email-field">
+  <p-floatlabel variant="in">
+    <input
+      pInputText
+      type="email"
+      [id]="Question.id || 'email-input'"
+      [formControl]="control"
+      [placeholder]="Question.placeholder || 'example@email.com'"
+      [readonly]="isReadOnly"
+    />
+    <label [for]="Question.id || 'email-input'">
+      {{ Question.title || 'Email' }}
+    </label>
+  </p-floatlabel>
 
+  @if (errorMessage) {
+    <small class="validation-error">
+      {{ errorMessage }}
+    </small>
+  }
 
-    <mat-form-field appearance="outline">
-
-
-        <mat-label>
-
-            {{ Question.title || 'Email' }}
-
-        </mat-label>
-
-
-
-
-        <input
-
-            matInput
-
-            type="email"
-
-            [formControl]="control"
-
-            [placeholder]="Question.placeholder || 'example@email.com'"
-
-            [readonly]="Question.readOnly"
-
-        >
-
-
-    </mat-form-field>
-
-
-
-
-
-    @if(errorMessage){
-
-        <small class="validation-error">
-
-            {{errorMessage}}
-
-        </small>
-
-    }
-
-
-
-
-
-    @if(Question.helpText){
-
-        <small class="help">
-
-            {{Question.helpText}}
-
-        </small>
-
-    }
-
-
+  @if (Question.helpText) {
+    <small class="help">
+      {{ Question.helpText }}
+    </small>
+  }
 </div>

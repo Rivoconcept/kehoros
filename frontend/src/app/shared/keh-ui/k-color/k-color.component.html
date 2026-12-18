@@ -1,103 +1,40 @@
 <div class="color-field">
-
-
-    <mat-form-field appearance="outline">
-
-
-        <mat-label>
-
-            {{ Question.title || 'Color' }}
-
-        </mat-label>
-
-
-
-
-        <input
-
-            matInput
-
-            [value]="colorValue"
-
-            (input)="updateText($any($event.target).value)"
-
-            [readonly]="Question.readOnly"
-
-        >
-
-
-    </mat-form-field>
-
-
-
-
-
-
-
-    <div class="color-picker">
-
-
-        <input
-
-            type="color"
-
-            [value]="colorValue"
-
-            (input)="updateColor($event)"
-
-            [disabled]="Question.readOnly"
-
-        >
-
-
-
-
-
-
-        <span
-
-            class="preview"
-
-            [style.background]="colorValue"
-
-        >
-
-        </span>
-
-
-
-    </div>
-
-
-
-
-
-
-
-    <app-field-errors
-
-        [control]="control"
-
-        [Question]="Question">
-
-    </app-field-errors>
-
-
-
-
-
-
-
-    @if(Question.helpText){
-
-        <small class="help">
-
-            {{ Question.helpText }}
-
-        </small>
-
-    }
-
-
-
+  <p-floatlabel variant="in">
+    <input
+      pInputText
+      [id]="Question.id || 'color-input'"
+      [value]="colorValue"
+      (input)="updateText($any($event.target).value)"
+      [readonly]="Question.readOnly"
+    />
+    <label [for]="Question.id || 'color-input'">
+      {{ Question.title || 'Color' }}
+    </label>
+  </p-floatlabel>
+
+  <div class="color-picker">
+    <p-colorpicker
+      [formControl]="control"
+      format="hex"
+      [disabled]="Question.readOnly || control.disabled"
+      (onChange)="onColorChange($event)"
+    />
+
+    <span
+      class="preview"
+      [style.background]="colorValue"
+      [attr.aria-label]="'Selected color ' + colorValue"
+    ></span>
+  </div>
+
+  <app-field-errors
+    [control]="control"
+    [Question]="Question"
+  />
+
+  @if (Question.helpText) {
+    <small class="help">
+      {{ Question.helpText }}
+    </small>
+  }
 </div>

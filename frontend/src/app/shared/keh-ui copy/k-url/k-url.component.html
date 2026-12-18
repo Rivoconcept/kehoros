@@ -1,0 +1,25 @@
+<app-field-container
+
+    [Question]="Question"
+
+    [control]="control"
+
+>
+
+
+    <input
+
+        matInput
+
+        type="url"
+
+        [formControl]="control"
+
+        [placeholder]="Question.placeholder || 'https://example.com'"
+
+        [readonly]="Question.readOnly ?? false"
+
+    >
+
+
+</app-field-container>

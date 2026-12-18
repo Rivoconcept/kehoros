@@ -1,29 +1,16 @@
 <app-field-container
-
-    [Question]="Question"
-
-    [control]="control"
-
+  [Question]="Question"
+  [control]="control"
 >
-
-
-    <textarea
-
-        matInput
-
-        rows="4"
-
-        [formControl]="control"
-
-        [placeholder]="Question.placeholder || ''"
-
-        [readonly]="Question.readOnly ?? false"
-
-        [attr.minlength]="Question.minLength ?? null"
-
-        [attr.maxlength]="Question.maxLength ?? null"
-
-    ></textarea>
-
-
+  <textarea
+    pTextarea
+    fluid
+    rows="4"
+    [formControl]="control"
+    [placeholder]="Question.placeholder || ''"
+    [readonly]="Question.readOnly ?? false"
+    [attr.minlength]="Question.minLength ?? null"
+    [attr.maxlength]="Question.maxLength ?? null"
+    class="textarea-field"
+  ></textarea>
 </app-field-container>

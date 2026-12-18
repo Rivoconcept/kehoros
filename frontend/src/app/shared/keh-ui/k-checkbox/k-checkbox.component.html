@@ -1,43 +1,21 @@
 <div class="checkbox-field">
+  <label class="title">
+    {{ Question.title || 'Choose options' }}
+  </label>
 
-
-    <label class="title">
-
-        {{ Question.title || 'Choose options' }}
-
-    </label>
-
-
-
-
-
-    @for(option of Question.options; track option.id){
-
-
-        <mat-checkbox
-
-
-            [checked]="isChecked(option.value)"
-
-
-            [disabled]="Question.readOnly || control.disabled"
-
-
-            (change)="toggle(option.value,$event.checked)"
-
-
-        >
-
-
-            {{ option.label }}
-
-
-        </mat-checkbox>
-
-
+  <div class="checkbox-list">
+    @for (option of Question.options; track option.id) {
+      <div class="checkbox-item">
+        <p-checkbox
+          [inputId]="option.id"
+          [binary]="true"
+          [disabled]="Question.readOnly || control.disabled"
+          (onChange)="onCheckboxChange(option.value, $event)"
+        />
+        <label [for]="option.id" class="checkbox-label">
+          {{ option.label }}
+        </label>
+      </div>
     }
-
-
-
-
+  </div>
 </div>

@@ -13,4 +13,8 @@ export class ComputersService {
     getAll(): Observable<Computer[]> {
         return this.http.get<Computer[]>(this.apiUrl);
     }
+
+    delete(label: string): Observable<Computer> {
+        return this.http.delete<Computer>(`${this.apiUrl}/${encodeURIComponent(label)}`);
+    }
 }

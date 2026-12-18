@@ -1,0 +1,23 @@
+<app-field-container
+
+    [Question]="Question"
+
+    [control]="control"
+
+>
+
+
+    <mat-slide-toggle
+
+        [formControl]="control"
+
+        [disabled]="Question.readOnly ?? false"
+
+    >
+
+        {{ Question.title || 'Switch' }}
+
+    </mat-slide-toggle>
+
+
+</app-field-container>

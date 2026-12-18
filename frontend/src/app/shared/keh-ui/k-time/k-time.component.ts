@@ -1,57 +1,34 @@
-import {
-  Component,
-  Input,
-  ChangeDetectionStrategy
-} from '@angular/core';
-
-import {
-  CommonModule
-} from '@angular/common';
-
-import {
-  FormControl,
-  ReactiveFormsModule
-} from '@angular/forms';
-
-import {
-  MatFormFieldModule
-} from '@angular/material/form-field';
-
-import {
-  MatInputModule
-} from '@angular/material/input';
-
-
-import {
-  Question
-} from '../../../features/forms/models/question.model';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { DatePickerModule } from 'primeng/datepicker';
+import { Question } from '../../../features/forms/models/question.model';
 import { FieldContainerComponent } from '../core/field-container/field-container.component';
 
-
-
 @Component({
-    selector: 'app-k-time',
-    imports: [
-        CommonModule,
-        ReactiveFormsModule,
-        MatFormFieldModule,
-        MatInputModule,
-        FieldContainerComponent
-    ],
-    templateUrl: './k-time.component.html',
-    changeDetection: ChangeDetectionStrategy.Default,
-    styleUrl: './k-time.component.scss'
+  selector: 'app-k-time',
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    DatePickerModule,
+    FieldContainerComponent,
+  ],
+  templateUrl: './k-time.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
+  styleUrl: './k-time.component.scss',
 })
 export class KTimeComponent {
-
-
-  @Input({required:true})
+  @Input({ required: true })
   Question!: Question;
 
-
-
-  @Input({required:true})
+  @Input({ required: true })
   control!: FormControl;
 
+  get isReadOnly(): boolean {
+    return Boolean(this.Question?.readOnly);
+  }
 
+  get isDisabled(): boolean {
+    return Boolean(this.control?.disabled);
+  }
 }

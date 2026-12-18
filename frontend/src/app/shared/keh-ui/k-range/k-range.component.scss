@@ -1,61 +1,32 @@
 .range-field {
-
-    width:100%;
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:12px;
-
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
-
-
 
 .range-header {
-
-    display:flex;
-
-    justify-content:flex-end;
-
-    font-weight:600;
-
+  display: flex;
+  justify-content: flex-end;
+  font-weight: 600;
+  color: var(--p-text-color, inherit);
 }
 
-
-
-mat-slider {
-
-    width:100%;
-
+.range-slider {
+  width: 100%;
+  display: block;
 }
-
-
 
 .range-info {
-
-    display:flex;
-
-    justify-content:space-between;
-
-    color:#777;
-
-    font-size:12px;
-
+  display: flex;
+  justify-content: space-between;
+  color: var(--p-text-muted-color, #777);
+  font-size: 12px;
 }
 
-
-
-
-
-@media(max-width:600px){
-
-    .range-info {
-
-        flex-direction:column;
-
-        gap:4px;
-
-    }
-
+@media (max-width: 600px) {
+  .range-info {
+    flex-direction: column;
+    gap: 4px;
+  }
 }

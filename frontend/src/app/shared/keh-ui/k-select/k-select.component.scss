@@ -1,13 +1,30 @@
-.select-field {
-
-    width:100%;
-
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
 }
 
+.select-field {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
 
+:host ::ng-deep .select-field .p-select,
+:host ::ng-deep .select-field .p-dropdown {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
 
-mat-select {
-
-    width:100%;
-
+:host ::ng-deep .select-field .p-select-label,
+:host ::ng-deep .select-field .p-dropdown-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

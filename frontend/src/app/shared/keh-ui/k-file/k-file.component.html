@@ -1,117 +1,52 @@
 <div class="file-field">
+  <label class="title">
+    {{ Question.title || 'Upload file' }}
+  </label>
 
+  <p-fileupload
+    mode="basic"
+    [customUpload]="true"
+    [auto]="true"
+    chooseLabel="Choose file"
+    [multiple]="isMultiple"
+    [accept]="acceptTypes"
+    [disabled]="isDisabled"
+    (onSelect)="onFileSelect($event)"
+  />
 
-    <label class="title">
+  @if (files.length) {
+    <div class="file-list">
+      @for (file of files; track file.name) {
+        <div class="file-item">
+          <span>
+            📄 {{ file.name }}
+          </span>
 
-        {{ Question.title || 'Upload file' }}
-
-    </label>
-
-
-
-
-    <input
-
-        type="file"
-
-        [multiple]="Question.multipleFiles"
-
-        [accept]="$safeNavigationMigration(Question.acceptedFileTypes?.join(','))"
-
-        [disabled]="Question.readOnly"
-
-        (change)="onFileChange($event)"
-
-    >
-
-
-
-
-
-    @if(files.length){
-
-
-        <div class="file-list">
-
-
-            @for(file of files; track file.name){
-
-
-                <div class="file-item">
-
-
-                    <span>
-
-                        📄 {{file.name}}
-
-                    </span>
-
-
-
-                    @if(!Question.readOnly){
-
-                        <button
-
-                            type="button"
-
-                            (click)="removeFile(file)"
-
-                        >
-
-                            ✕
-
-                        </button>
-
-                    }
-
-
-                </div>
-
-
-            }
-
-
+          @if (!Question.readOnly) {
+            <button
+              type="button"
+              (click)="removeFile(file)"
+              aria-label="Remove file"
+            >
+              ✕
+            </button>
+          }
         </div>
+      }
+    </div>
+  }
 
+  @if (control.invalid && (control.touched || control.dirty)) {
+    <small class="validation-error">
+      @if (control.hasError('required')) {
+        File is required.
+      }
+    </small>
+  }
 
-    }
-
-
-
-
-
-
-    @if(control.invalid && (control.touched || control.dirty)){
-
-
-        <small class="validation-error">
-
-
-            @if(control.hasError('required')){
-
-                File is required.
-
-            }
-
-
-        </small>
-
-
-    }
-
-
-
-
-
-    @if(Question.helpText){
-
-        <small class="help">
-
-            {{Question.helpText}}
-
-        </small>
-
-    }
-
-
+  @if (Question.helpText) {
+    <small class="help">
+      {{ Question.helpText }}
+    </small>
+  }
 </div>

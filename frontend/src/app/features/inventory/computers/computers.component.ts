@@ -2,14 +2,19 @@ import { HttpErrorResponse } from '@angular/common/http';
 import {
     ChangeDetectionStrategy,
     Component,
+    OnDestroy,
     OnInit,
     computed,
     inject,
     signal,
 } from '@angular/core';
+import { ConfirmationService } from 'primeng/api';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { DialogService, DynamicDialogModule, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { finalize, timeout } from 'rxjs';
+import { CrudToolbarComponent } from '../../../shared/components/crud-toolbar/crud-toolbar.component';
 import {
     DataTableColumn,
     DataTableComponent,
@@ -28,16 +33,29 @@ import { ComputersService } from './services/computers.service';
     templateUrl: './computers.component.html',
     styleUrl: './computers.component.scss',
     standalone: true,
-    imports: [DataTableComponent, TableModule, TagModule],
+    imports: [
+        ConfirmDialogModule,
+        CrudToolbarComponent,
+        DataTableComponent,
+        DynamicDialogModule,
+        TableModule,
+        TagModule,
+    ],
+    providers: [DialogService, ConfirmationService],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ComputersComponent implements OnInit {
+export class ComputersComponent implements OnInit, OnDestroy {
     private computersService = inject(ComputersService);
+    dialogService = inject(DialogService);
+    confirmationService = inject(ConfirmationService);
 
     computers = signal<Computer[]>([]);
     loading = signal(false);
+    deleting = signal(false);
     error = signal('');
     filteredCount = signal(0);
+
+    ref: DynamicDialogRef | null = null;
 
     globalFilterFields: string[] = [
         'label',
@@ -93,6 +111,12 @@ export class ComputersComponent implements OnInit {
         this.loadComputers();
     }
 
+    ngOnDestroy(): void {
+        if (this.ref) {
+            this.ref.close();
+        }
+    }
+
     loadComputers(): void {
         this.loading.set(true);
         this.error.set('');
@@ -114,6 +138,60 @@ export class ComputersComponent implements OnInit {
 
     onFilteredCountChange(count: number): void {
         this.filteredCount.set(count);
+    }
+
+    showNewComputerForm(): void {
+        this.openComputerForm('Nouvel ordinateur');
+    }
+
+    showUpdateComputerForm(): void {
+        // Branche ici ton composant de recherche/sélection d'ordinateur si tu en crées un (ex. FindComputerComponent),
+        // ou passe directement un ordinateur sélectionné à openComputerForm('Modifier l\'ordinateur', computer).
+        this.openComputerForm("Modifier l'ordinateur");
+    }
+
+    lookupComputerForDeletion(): void {
+        if (this.deleting()) return;
+
+        // Si tu as un composant de sélection/recherche d'ordinateur, récupère l'élément ciblé avant confirmDeleteComputer(computer).
+        const firstMatch = this.computers()[0];
+        if (!firstMatch) {
+            this.error.set('Aucun ordinateur disponible à supprimer.');
+            return;
+        }
+        this.confirmDeleteComputer(firstMatch);
+    }
+
+    private confirmDeleteComputer(computer: Computer): void {
+        this.confirmationService.confirm({
+            header: "Supprimer l'ordinateur",
+            message: `Voulez-vous vraiment supprimer l'ordinateur ${computer.label} (${computer.brand ?? ''} ${computer.model ?? ''}) ?`,
+            icon: 'pi pi-exclamation-triangle',
+            acceptLabel: 'Supprimer',
+            rejectLabel: 'Annuler',
+            accept: () => this.deleteComputer(computer),
+        });
+    }
+
+    private openComputerForm(header: string, computer?: Computer): void {
+        // Remplace ComputerFormComponent par ton composant de formulaire d'ordinateur lorsqu'il sera créé.
+        void header;
+        void computer;
+    }
+
+    private deleteComputer(computer: Computer): void {
+        this.deleting.set(true);
+        this.error.set('');
+
+        this.computersService
+            .delete(computer.label)
+            .pipe(finalize(() => this.deleting.set(false)))
+            .subscribe({
+                next: () => {
+                    this.loadComputers();
+                },
+                error: (err: unknown) => this.error.set(this.getErrorMessage(err)),
+            });
     }
 
     formatCollaborator(computer: Computer): string {

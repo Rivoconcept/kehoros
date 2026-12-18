@@ -9,7 +9,6 @@ import {
     signal,
 } from '@angular/core';
 import { ConfirmationService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { DialogService, DynamicDialogModule, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { TableModule } from 'primeng/table';
@@ -19,6 +18,7 @@ import {
     DataTableComponent,
     DataTableExportColumn,
 } from '../../../shared/components/data-table/data-table.component';
+import { CrudToolbarComponent } from '../../../shared/components/crud-toolbar/crud-toolbar.component';
 import { FindCollaboratorComponent } from '../find-collaborator/find-collaborator.component';
 import { Collaborator } from '../models/collaborator.model';
 import { RegisterCollaboratorComponent } from '../register-collaborator/register-collaborator.component';
@@ -30,8 +30,8 @@ import { CollaboratorsService } from '../services/collaborators.service';
     templateUrl: './table-collab.component.html',
     standalone: true,
     imports: [
-        ButtonModule,
         ConfirmDialogModule,
+        CrudToolbarComponent,
         DataTableComponent,
         DynamicDialogModule,
         TableModule,

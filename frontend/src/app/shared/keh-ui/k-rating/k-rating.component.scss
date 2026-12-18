@@ -1,65 +1,11 @@
 .rating-field {
-
-    width:100%;
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:8px;
-
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-
-
-
-.stars {
-
-    display:flex;
-
-    gap:5px;
-
-}
-
-
-
-.star {
-
-    border:none;
-
-    background:none;
-
-    font-size:30px;
-
-    cursor:pointer;
-
-    color:#ccc;
-
-    padding:0;
-
-}
-
-
-
-.star.active {
-
-    color:#ffc107;
-
-}
-
-
-
-.star:disabled {
-
-    cursor:default;
-
-}
-
-
 
 .value {
-
-    font-size:13px;
-
-    color:#666;
-
+  font-size: 13px;
+  color: var(--p-text-muted-color, #666);
 }

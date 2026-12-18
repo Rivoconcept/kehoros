@@ -1,164 +1,64 @@
 <div class="location-field">
-
-
-<h4>
-
-{{Question.title || 'Location'}}
-
-</h4>
-
-
-
-
-
-<div class="coordinates">
-
-
-<mat-form-field appearance="outline">
-
-
-<mat-label>
-
-Latitude
-
-</mat-label>
-
-
-<input
-
-matInput
-
-type="number"
-
-[value]="latitude"
-
-(input)="updateLatitude($any($event.target).value)"
-
-[readonly]="Question.readOnly"
-
->
-
-
-</mat-form-field>
-
-
-
-
-
-<mat-form-field appearance="outline">
-
-
-<mat-label>
-
-Longitude
-
-</mat-label>
-
-
-<input
-
-matInput
-
-type="number"
-
-[value]="longitude"
-
-(input)="updateLongitude($any($event.target).value)"
-
-[readonly]="Question.readOnly"
-
->
-
-
-</mat-form-field>
-
-
-
-</div>
-
-
-
-
-
-@if(!Question.readOnly){
-
-
-<button
-
-mat-raised-button
-
-type="button"
-
-(click)="getCurrentLocation()"
-
->
-
-📍 Get my location
-
-</button>
-
-
-}
-
-
-
-
-
-<div class="location-preview">
-
-
-<span>
-
-📍
-
-</span>
-
-
-
-<div>
-
-Latitude :
-{{latitude}}
-
-<br>
-
-Longitude :
-{{longitude}}
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-@if(errorMessage){
-
-<div class="validation-error">
-
-{{errorMessage}}
-
-</div>
-
-}
-
-
-
-
-
-
-@if(Question.helpText){
-
-<div class="help">
-
-{{Question.helpText}}
-
-</div>
-
-}
-
-
+  <h4 class="title">
+    {{ Question.title || 'Location' }}
+  </h4>
+
+  <div class="coordinates">
+    <p-floatlabel variant="in">
+      <input
+        pInputText
+        type="number"
+        [id]="(Question.id || 'location') + '-lat'"
+        [value]="latitude"
+        (input)="updateLatitude($any($event.target).value)"
+        [readonly]="isReadOnly"
+      />
+      <label [for]="(Question.id || 'location') + '-lat'">Latitude</label>
+    </p-floatlabel>
+
+    <p-floatlabel variant="in">
+      <input
+        pInputText
+        type="number"
+        [id]="(Question.id || 'location') + '-lng'"
+        [value]="longitude"
+        (input)="updateLongitude($any($event.target).value)"
+        [readonly]="isReadOnly"
+      />
+      <label [for]="(Question.id || 'location') + '-lng'">Longitude</label>
+    </p-floatlabel>
+  </div>
+
+  @if (!isReadOnly) {
+    <button
+      pButton
+      type="button"
+      class="location-btn"
+      (click)="getCurrentLocation()"
+    >
+      <i class="pi pi-map-marker" aria-hidden="true"></i>
+      <span>Get my location</span>
+    </button>
+  }
+
+  <div class="location-preview">
+    <i class="pi pi-map-marker preview-icon" aria-hidden="true"></i>
+
+    <div class="preview-coords">
+      <span>Latitude : {{ latitude }}</span>
+      <span>Longitude : {{ longitude }}</span>
+    </div>
+  </div>
+
+  @if (errorMessage) {
+    <small class="validation-error">
+      {{ errorMessage }}
+    </small>
+  }
+
+  @if (Question.helpText) {
+    <small class="help">
+      {{ Question.helpText }}
+    </small>
+  }
 </div>

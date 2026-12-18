@@ -1,57 +1,30 @@
 <app-field-container
-
-    [Question]="Question"
-
-    [control]="control"
-
+  [Question]="Question"
+  [control]="control"
 >
+  <div class="signature-field">
+    <canvas
+      #canvas
+      width="500"
+      height="200"
+      (mousedown)="startDrawing($event)"
+      (mousemove)="draw($event)"
+      (mouseup)="stopDrawing()"
+      (mouseleave)="stopDrawing()"
+      [class.disabled]="isDisabled"
+    >
+    </canvas>
 
-
-    <div class="signature-field">
-
-
-        <canvas
-
-            #canvas
-
-            width="500"
-
-            height="200"
-
-            (mousedown)="startDrawing($event)"
-
-            (mousemove)="draw($event)"
-
-            (mouseup)="stopDrawing()"
-
-            (mouseleave)="stopDrawing()"
-
-            [class.disabled]="Question.readOnly"
-
-        >
-
-        </canvas>
-
-
-
-
-
-        <button
-
-            type="button"
-
-            (click)="clear()"
-
-            [disabled]="Question.readOnly ?? false"
-
-        >
-
-            Clear
-
-        </button>
-
-
-    </div>
-
-
+    <button
+      pButton
+      type="button"
+      severity="secondary"
+      size="small"
+      class="clear-btn"
+      (click)="clear()"
+      [disabled]="isDisabled"
+    >
+      Clear
+    </button>
+  </div>
 </app-field-container>

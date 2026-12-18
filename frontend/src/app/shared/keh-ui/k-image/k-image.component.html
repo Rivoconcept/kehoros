@@ -1,90 +1,39 @@
 <div class="image-field">
+  <label class="title">
+    {{ Question.title || 'Upload image' }}
+  </label>
 
+  <p-fileupload
+    mode="basic"
+    [customUpload]="true"
+    [auto]="true"
+    accept="image/*"
+    chooseLabel="Choose image"
+    [multiple]="isMultiple"
+    [disabled]="isDisabled"
+    (onSelect)="onImageSelect($event)"
+  />
 
-    <label class="title">
+  @if (previews.length) {
+    <div class="preview-grid">
+      @for (image of previews; track image) {
+        <img
+          [src]="image"
+          alt="preview"
+        />
+      }
+    </div>
+  }
 
-        {{ Question.title || 'Upload image' }}
+  @if (control.invalid && (control.touched || control.dirty)) {
+    <small class="validation-error">
+      Invalid image.
+    </small>
+  }
 
-    </label>
-
-
-
-
-    <input
-
-        type="file"
-
-        accept="image/*"
-
-        [multiple]="Question.multipleFiles"
-
-        [disabled]="Question.readOnly"
-
-        (change)="onImageChange($event)"
-
-    >
-
-
-
-
-
-    @if(previews.length){
-
-
-        <div class="preview-grid">
-
-
-            @for(image of previews; track image){
-
-
-                <img
-
-                    [src]="image"
-
-                    alt="preview"
-
-                >
-
-
-            }
-
-
-        </div>
-
-
-    }
-
-
-
-
-    @if(control.invalid && (control.touched || control.dirty)){
-
-
-        <small class="validation-error">
-
-
-            Invalid image.
-
-
-        </small>
-
-
-    }
-
-
-
-
-    @if(Question.helpText){
-
-
-        <small class="help">
-
-            {{ Question.helpText }}
-
-        </small>
-
-
-    }
-
-
+  @if (Question.helpText) {
+    <small class="help">
+      {{ Question.helpText }}
+    </small>
+  }
 </div>

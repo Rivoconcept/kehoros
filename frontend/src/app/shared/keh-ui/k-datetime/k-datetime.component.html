@@ -1,59 +1,29 @@
 <div class="datetime-field">
+  <p-floatlabel variant="in">
+    <p-datepicker
+      [inputId]="Question.id || 'datetime-picker'"
+      [formControl]="control"
+      [showTime]="true"
+      [readonlyInput]="isReadOnly"
+      [disabled]="isReadOnly || control.disabled"
+      [required]="isRequired"
+      [showIcon]="true"
+      appendTo="body"
+    />
+    <label [for]="Question.id || 'datetime-picker'">
+      {{ Question.title || 'Date and time' }}
+    </label>
+  </p-floatlabel>
 
+  @if (errorMessage) {
+    <small class="validation-error">
+      {{ errorMessage }}
+    </small>
+  }
 
-    <mat-form-field appearance="outline">
-
-
-        <mat-label>
-
-            {{ Question.title || 'Date and time' }}
-
-        </mat-label>
-
-
-
-        <input
-
-            matInput
-
-            type="datetime-local"
-
-            [formControl]="control"
-
-            [readonly]="Question.readOnly"
-
-            [required]="Question.required"
-
-        >
-
-
-    </mat-form-field>
-
-
-
-
-    @if(errorMessage){
-
-        <small class="validation-error">
-
-            {{ errorMessage }}
-
-        </small>
-
-    }
-
-
-
-
-    @if(Question.helpText){
-
-        <small class="help">
-
-            {{ Question.helpText }}
-
-        </small>
-
-    }
-
-
+  @if (Question.helpText) {
+    <small class="help">
+      {{ Question.helpText }}
+    </small>
+  }
 </div>

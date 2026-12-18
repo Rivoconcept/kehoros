@@ -1,91 +1,27 @@
 <app-field-container
-
-    [Question]="Question"
-
-    [control]="control"
-
+  [Question]="Question"
+  [control]="control"
 >
-
-
-    <div class="range-field">
-
-
-        <div class="range-header">
-
-
-            <span>
-
-                {{ control.value }}
-
-            </span>
-
-
-        </div>
-
-
-
-
-
-        <mat-slider
-
-            [min]="min"
-
-            [max]="max"
-
-            [step]="step"
-
-            [disabled]="Question.readOnly"
-
-        >
-
-
-            <input
-
-                matSliderThumb
-
-                [formControl]="control"
-
-            >
-
-
-        </mat-slider>
-
-
-
-
-
-
-
-        <div class="range-info">
-
-
-            <span>
-
-                Min: {{min}}
-
-            </span>
-
-
-
-            <span>
-
-                Max: {{max}}
-
-            </span>
-
-
-
-            <span>
-
-                Step: {{step}}
-
-            </span>
-
-
-        </div>
-
-
+  <div class="range-field">
+    <div class="range-header">
+      <span class="range-value">
+        {{ control.value }}
+      </span>
     </div>
 
+    <p-slider
+      [formControl]="control"
+      [min]="min"
+      [max]="max"
+      [step]="step"
+      [disabled]="isDisabled"
+      class="range-slider"
+    />
 
+    <div class="range-info">
+      <span>Min: {{ min }}</span>
+      <span>Max: {{ max }}</span>
+      <span>Step: {{ step }}</span>
+    </div>
+  </div>
 </app-field-container>

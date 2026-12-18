@@ -1,41 +1,20 @@
 .section {
-
-    width:100%;
-
-    padding:12px;
-
-    margin:15px 0;
-
-    background:#f5f5f5;
-
-    border-radius:8px;
-
+  width: 100%;
+  padding: 12px;
+  margin: 15px 0;
+  background: var(--p-surface-100, #f5f5f5);
+  border-radius: var(--p-border-radius, 8px);
 }
 
-
-
-
-
-h3 {
-
-    margin:0;
-
-    font-size:18px;
-
-    font-weight:600;
-
+.section-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--p-text-color, inherit);
 }
 
-
-
-
-
-p {
-
-    margin:8px 0 0;
-
-    color:#666;
-
-    font-size:14px;
-
+.section-description {
+  margin: 8px 0 0;
+  color: var(--p-text-muted-color, #666);
+  font-size: 14px;
 }

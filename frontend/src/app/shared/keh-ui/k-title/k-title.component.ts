@@ -1,66 +1,31 @@
-import {
-  Component,
-  Input,
-  ChangeDetectionStrategy
-} from '@angular/core';
-
-import {
-  CommonModule
-} from '@angular/common';
-
-import {
-  Question
-} from '../../../features/forms/models/question.model';
-
-
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { Question } from '../../../features/forms/models/question.model';
 
 @Component({
-    selector: 'app-k-title',
-    imports: [
-        CommonModule
-    ],
-    templateUrl: './k-title.component.html',
-    changeDetection: ChangeDetectionStrategy.Default,
-    styleUrl: './k-title.component.scss'
+  selector: 'app-k-title',
+  imports: [CommonModule],
+  templateUrl: './k-title.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
+  styleUrl: './k-title.component.scss',
 })
 export class KTitleComponent {
-
-
-  @Input({required:true})
+  @Input({ required: true })
   Question!: Question;
 
-
-
-  get title():string {
-
+  get title(): string {
     return this.Question?.title ?? '';
-
   }
 
-
-
-  get cssClass():string {
-
+  get cssClass(): string {
     return this.Question?.cssClass ?? '';
-
   }
 
-
-
-  get color():string | null {
-
+  get color(): string | null {
     return this.Question?.color ?? null;
-
   }
 
-
-
-  get style():string {
-
+  get style(): string {
     return this.Question?.labelStyle ?? '';
-
   }
-
-
-
 }
